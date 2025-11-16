@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>MPU-Akademie – Bundesweite MPU-Vorbereitung</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0A4C8D;
+  }
+
+  .mpu-vprep-hero {
+    --blue-top: #0E5FAC;
+    --blue-bot: #0A4C8D;
+    --brand: #0D56AA;
+    --white: #FFFFFF;
+
+    color: var(--white);
+    background: linear-gradient(180deg, var(--blue-top), var(--blue-bot));
+    padding: clamp(80px, 9vw, 140px) 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vprep__wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .vprep__copy {
+    text-align: left;
+  }
+
+  .vprep__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .vbadge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(2px);
+  }
+
+  .vbadge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    padding: 1px;
+    background: conic-gradient(from 140deg, #7cc2ff, #b99cff, #7cc2ff);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.9;
+  }
+
+  .vprep__title {
+    margin: 0 0 16px;
+    font-weight: 600;
+    line-height: 1.1;
+    font-size: clamp(36px, 5vw, 56px);
+    color: #ffffff !important;
+  }
+
+  .vprep__lead {
+    margin: 0 0 24px;
+    font-size: 18px;
+    line-height: 1.65;
+    max-width: 760px;
+    color: #ffffff !important;
+  }
+
+  /* Heller CTA mit blauer Schrift */
+  .vprep__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    color: #0D56AA !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 10px;
+    padding: 18px 28px;
+    box-shadow: 0 12px 32px rgba(255, 255, 255, 0.35);
+    transition: background 0.18s ease, transform 0.18s ease;
+    width: 100%;
+    max-width: 460px;
+    justify-content: center;
+  }
+
+  .vprep__cta:hover {
+    background: #f2f7ff;
+    transform: translateY(-2px);
+  }
+
+  /* ProvenExpert-Widget im Hero */
+  .vprep__pe {
+    margin-top: 18px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  #provenexpert_circle_widget_ctcap {
+    display: inline-block;
+    transform: scale(0.9);
+    transform-origin: left top;
+  }
+
+  .vprep__bullets {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+
+  .vprep__bullets li {
+    font-size: 17px;
+    color: #ffffff;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .vprep__media {
+    position: relative;
+    width: min(520px, 80%);
+    aspect-ratio: 4/3;
+    margin-inline: auto;
+    transform: translateY(-22%);
+  }
+
+  .vprep__halo {
+    position: absolute;
+    inset: 8% 6% 12% 6%;
+    border-radius: 28px;
+    background: radial-gradient(60% 60% at 50% 45%, rgba(116, 196, 255, 0.55), rgba(116, 196, 255, 0) 70%),
+                radial-gradient(60% 60% at 70% 65%, rgba(159, 127, 255, 0.45), rgba(159, 127, 255, 0) 70%);
+    filter: blur(6px);
+    opacity: 0.7;
+  }
+
+  .vprep__staticring {
+    position: absolute;
+    inset: 4% 2% 8% 2%;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
+    box-shadow: 0 0 40px rgba(96, 160, 255, 0.3) inset, 0 10px 60px rgba(0, 0, 0, 0.25);
+  }
+
+  .vprep__glass {
+    position: absolute;
+    left: -10%;
+    top: -8%;
+    width: 48%;
+    height: 48%;
+    border-radius: 22px;
+    transform: rotate(10deg);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06));
+    backdrop-filter: blur(6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Ganzes Handy sichtbar, leicht kleiner */
+  .vprep__device {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: rotate(-2deg);
+    filter: saturate(1.05) contrast(1.05);
+    z-index: 2;
+  }
+
+  @media (max-width: 980px) {
+    .vprep__wrap {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .vprep__media {
+      width: 92%;
+      transform: translateY(-6%);
+      margin-bottom: 90px; /* Platz unten, damit Handy komplett sichtbar bleibt */
+    }
+
+    .vprep__pe {
+      justify-content: flex-start; /* auch mobil linksbündig */
+    }
+  }
+
+  @media (max-width: 520px) {
+    #provenexpert_circle_widget_ctcap {
+      transform: scale(0.8);
+    }
+  }
+  </style>
+</head>
+<body>
+
+<!-- HERO: Bundesweite MPU-Vorbereitung -->
+<section class="mpu-vprep-hero" aria-label="Bundesweite MPU-Vorbereitung">
+  <div class="vprep__wrap">
+    <div class="vprep__copy">
+      <div class="vprep__badges">
+        <span class="vbadge">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M20 7 9.5 17.5 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Über 10 Jahre Erfahrung
+        </span>
+        <span class="vbadge">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 17.3 6.8 20l1-5.9-4.3-4.2 6-1 2.7-5.4 2.7 5.4 6 1-4.3 4.2 1 5.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          4,9 / 5 Kundenzufriedenheit
+        </span>
+      </div>
+
+      <h1 class="vprep__title">MPU-Vorbereitung – klar, sicher, erfolgreich</h1>
+
+      <p class="vprep__lead">
+        Unsere erfahrenen Verkehrspsychologen und ehemaligen TÜV-Gutachter bereiten Sie
+        gezielt und individuell vor – transparent, BASt-konform und auf Ihre Situation abgestimmt.
+      </p>
+
+      <a class="vprep__cta" href="https://mpu-akademie.eu/kostenlose-mpu-erstberatung/">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M7 3v3M17 3v3M3.5 9.5h17M6 6h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"
+                stroke="#0D56AA" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        Kostenlose Erstberatung jetzt sichern
+      </a>
+
+      <!-- ProvenExpert Badge -->
+      <div class="vprep__pe">
+        <span id="provenexpert_circle_widget_ctcap" style="text-decoration:none;"></span>
+      </div>
+
+      <ul class="vprep__bullets">
+        <li>Individuelle 1:1-Vorbereitung</li>
+        <li>BASt-konform &amp; transparent</li>
+        <li>Bundesweite MPU-Vorbereitung</li>
+        <li>Termine kurzfristig verfügbar</li>
+      </ul>
+    </div>
+
+    <div class="vprep__media">
+      <div class="vprep__halo"></div>
+      <div class="vprep__staticring"></div>
+      <div class="vprep__glass"></div>
+      <img class="vprep__device"
+           src="/wp-content/uploads/2025/11/MPU-Vorebreitung.png"
+           alt="MPU-Vorbereitung auf dem Smartphone">
+    </div>
+  </div>
+</section>
+
+<!-- ProvenExpert Widget Script (einmal pro Seite einbinden) -->
+<script type="text/javascript" async src="https://www.provenexpert.com/widget/circlewidget.js?s=85&id=ctcap&u=18Tpj9JplOwplWUA3pGBkAUZ48TA1LmA&l=de-de"></script>
+
+</body>
+</html>
